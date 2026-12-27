@@ -31,6 +31,8 @@ def main():
     path = write_entry(output_dir())
     assert os.path.getsize(path) == len(ENTRY.encode("utf-8"))
     assert 1 <= len(ENTRY) <= 240
+    assert ENTRY.endswith(".") and "\n" not in ENTRY
+    assert ENTRY.count(".") == 1  # one sentence, as the brief asks
     print(ENTRY)
 
 
